@@ -1,5 +1,5 @@
 /* Mizan service worker: çevrimdışı çalışma + ödeme günü bildirimleri */
-const V='mizan-v6';
+const V='mizan-v7';
 const SHELL=['./','./index.html','./manifest.webmanifest','./icon-192.png?v=287','./icon-512.png?v=287'];
 self.addEventListener('install',e=>{e.waitUntil(caches.open(V).then(c=>c.addAll(SHELL)).then(()=>self.skipWaiting()))});
 self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(ks=>Promise.all(ks.filter(k=>/^mizan-v/.test(k)&&k!==V).map(k=>caches.delete(k)))).then(()=>self.clients.claim()))});
