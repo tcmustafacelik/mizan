@@ -14,7 +14,7 @@ const olc=(w,kap)=>{const d=w.document,o=[],ad=e=>(e.tagName+'.'+(e.className&&e
  return o};
 async function kos(){Q=Object.fromEntries(new URLSearchParams((KH||location.hash).slice(1)));W=(Q.w||'390,360').split(',').map(Number);const F=document.getElementById('F');L.textContent='çalışıyor';F.innerHTML='';const s=Q.s||'yeni';let out='s='+s+' '+location.hash+'\n';
  for(const g of W){const f=document.createElement('iframe');f.style.cssText='border:0;background:#fff;height:940px;flex:none;width:'+g+'px';f.src='./?dar='+g+'_'+Date.now();F.append(f);await new Promise(r=>f.onload=r);const w=f.contentWindow;await bek(900);const sb=f.contentDocument.createElement('style');sb.textContent='html{scrollbar-width:none!important}';f.contentDocument.head.append(sb);
-  try{js(w,"window.__h=e=>0;document.querySelectorAll('dialog[open] button').forEach(b=>{if(/Uygulamaya gir/.test(b.textContent))b.click()});0");await bek(500);
+  try{for(let k=0;k<12;k++){const b=[...w.document.querySelectorAll('dialog button')].find(b=>/Uygulamaya gir/.test(b.textContent)&&b.offsetParent);if(b){b.click();break}await bek(250)}await bek(500);
   if(Q.lang)js(w,"setLang('"+Q.lang+"')");
   w.__p=JSON.stringify(P[s]);js(w,"plan=normPlan(JSON.parse(window.__p));tab='ozet';render();0");await bek(400);
   const d=w.document,c=d.getElementById('tblCard');if(c&&!c.querySelector('[data-act=impPick]').offsetParent){const h=c.querySelector('.cardhead');h&&h.click();await bek(400)}
@@ -27,7 +27,7 @@ async function kos(){Q=Object.fromEntries(new URLSearchParams((KH||location.hash
   }catch(e){out+='\nHATA '+g+' '+e.stack}}
  L.textContent=out+'\nBİTTİ'}
 
-async function hepsi(){const q=new URLSearchParams(location.hash.slice(1));let T='';for(const lang of (q.get('diller')||'tr').split(','))for(const x of ['s=ilk','s=yeni','s=eski','s=elle','s=elle&sec=pqpqpq','s=birim','s=bozuk','s=yeni&uyg=1']){Q={};KH='#'+x+'&w='+(q.get('w')||'390,360')+(lang==='tr'?'':'&lang='+lang);await kos();T+='\n### '+lang+' '+L.textContent.replace(/\nBİTTİ/,'').split('\n').filter(z=>!/^düğme/.test(z)||/x([0-2]\d|3[0-1]) /.test(z)).join('\n')}L.textContent=T+'\nHEPSİ TAMAM'}
+async function hepsi(){const q=new URLSearchParams(location.hash.slice(1));let T='';for(const lang of (q.get('diller')||'tr').split(','))for(const x of ['s=ilk','s=yeni','s=eski','s=elle','s=elle&sec=pqpqpq','s=birim','s=bozuk','s=yeni&uyg=1']){Q={};KH='#'+x+'&w='+(q.get('w')||'390,360')+(lang==='tr'?'':'&lang='+lang);await kos();T+='\n### '+lang+' '+L.textContent.replace(/\nBİTTİ/,'').split('\n').filter(z=>!/^düğme/.test(z)||/x([0-2]\d|3[0-1]) /.test(z)).join('\n')}document.getElementById('F').innerHTML='';L.innerHTML='';(T+'\nHEPSİ TAMAM').split('\n').filter(z=>z.trim()).forEach(z=>{const d=document.createElement('div');d.textContent=z;L.append(d)})}
 const bas=()=>/hepsi=1/.test(location.hash)?hepsi():(KH='',kos());
-addEventListener('hashchange',bas);bas();
+addEventListener('hashchange',()=>setTimeout(bas,1500));setTimeout(bas,1500);
 </script></body></html>
