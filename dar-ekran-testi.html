@@ -89,9 +89,21 @@ window.__unmark=function(){document.querySelectorAll('[data-au]').forEach(x=>{x.
  const gor=e=>{if(!e||e.hidden)return false;const r=e.getBoundingClientRect(),c=getComputedStyle(e);return r.width>1&&r.height>1&&c.visibility!=='hidden'&&c.display!=='none'&&+c.opacity>.01};
  const ust=()=>[...document.body.children].filter(e=>e.tagName!=='SCRIPT'&&e.tagName!=='STYLE'&&gor(e)&&['fixed','absolute'].includes(getComputedStyle(e).position));
  const tag=e=>e.id?'#'+e.id:'.'+[...e.classList].join('.');
- if(o.m==='bak'){git(o.s||'plan');await bekle(500);if(o.ac){ac();await bekle(300)}
-  for(const t of o.tik){if(/^\d+$/.test(t)){await bekle(+t);continue}const [sel,val]=t.split('=');const i=/~(\d+)$/.exec(sel);const L=[...document.querySelectorAll(sel.replace(/~\d+$/,''))].filter(gor);const e=L[i?+i[1]:0];if(!e){o.log('YOK',t);continue}if(val!=null){e.value=val;e.dispatchEvent(new Event('input',{bubbles:true}));e.dispatchEvent(new Event('change',{bubbles:true}))}else e.click();await bekle(450)}
-  if(o.son)scrollTo(0,1e6);else if(o.y)scrollTo(0,o.y);await bekle(400);__audit('view').filter(x=>!/contrast|touch|a11y/.test(x.type)).forEach(x=>o.log(x.type,x.sig+' «'+x.txt+'» '+x.d));if(__err.length)o.log('HATA',__err.join(' | '));o.bit();return}
+ let kal=0;
+ const xls=async v=>{setRates({ts:Date.now(),live:true,usd:{TRY:40,EUR:.86,GBP:.75},xau:4400,xag:70,xpt:2000,btc:90000});
+  plan.debts.push({id:'g1',name:'Altın borcu (annem)',unit:'XAUg',buyRate:5400},{id:'g2',name:'Çeyrek altın',unit:'XAUq',buyRate:9500});plan.incSrc.push({id:'i9',n:'Gümüş gelir',unit:'XAGg',buyRate:80});
+  plan.months.slice(1,5).forEach((m,i)=>{m.d.g1=1.75+i;m.d.g2=2;m.inc=m.inc||{};m.inc.i9=250});plan.months[2].extra=[{n:'Eski telefon satışı',v:4500}];plan.months[2].xout=[{n:'Kombi bakımı',v:1850.5}];plan.months[3].note='Bayram ayı';
+  mkFmt();if(v==='bozuk'){await pickImport(new File(['abc'],'x.xlsx'));kal=1;document.getElementById('impBox').scrollIntoView({block:'start'});scrollBy(0,-90);return}
+  const b=buildXlsx();await pickImport(new File([b],'mizan.xlsx'));await bekle(300);
+  if(v==='eski'){delete impSh['Birimler'];delete impSh['Ay ekleri'];impSec={};impCiz()}
+  if(v==='elle'){for(const k of Object.keys(impSh))if(k!=='Aylık plan')delete impSh[k];impSec={};impCiz()}
+  if(v==='sil'){plan.months[2].extra.push({n:'Sonradan eklenen',v:900});plan.months[4].note='Not';plan.months[4].xout=[{n:'Servis',v:750}];impCiz()}
+  if(v==='birim'){plan.debts.find(d=>d.id==='g1').unit='XAGg';impCiz()}
+  if(v==='engel'){impSh['Birimler'].forEach(r=>{if(r&&/annem/.test(r[2]||'')){r[4]='XXX';r[3]='bilinmez'}});impCiz()}
+  await bekle(200);document.getElementById('impBox').scrollIntoView({block:'start'});scrollBy(0,-90);kal=1;__audit('#impBox').forEach(x=>o.log('XLS '+x.type,v+' '+x.sig+' «'+x.txt.slice(0,40)+'» '+x.d))};
+ if(o.m==='bak'){const [s0,...ek]=(o.s||'plan').split(';');if(ek.length)o.tik=ek;git(s0);await bekle(500);if(o.ac){ac();await bekle(300)}
+  for(const t of o.tik){if(/^\d+$/.test(t)){await bekle(+t);continue}const [sel,val]=t.split('=');if(sel==='xls'){await xls(val);continue}if(sel==='kay'){const e=[...document.querySelectorAll(val)].filter(gor)[0];if(e)e.scrollIntoView({block:'start'});scrollBy(0,-90);o.y=0;kal=1;continue}const i=/~(\d+)$/.exec(sel);const L=[...document.querySelectorAll(sel.replace(/~\d+$/,''))].filter(gor);const e=L[i?+i[1]:0];if(!e){o.log('YOK',t);continue}if(val!=null){e.value=val;e.dispatchEvent(new Event('input',{bubbles:true}));e.dispatchEvent(new Event('change',{bubbles:true}))}else e.click();await bekle(450)}
+  if(kal);else if(o.son)scrollTo(0,1e6);else if(o.y)scrollTo(0,o.y);await bekle(400);__audit('view').filter(x=>!/contrast|touch|a11y/.test(x.type)).forEach(x=>o.log(x.type,x.sig+' «'+x.txt+'» '+x.d));if(__err.length)o.log('HATA',__err.join(' | '));o.bit();return}
  const LI=(o.s?o.s.split(','):HEP);
  if(o.m==='metin'){for(const s of LI){git(s);await bekle(250);ac();await bekle(150);o.log(s,document.getElementById('view').innerText.replace(/\s*\n\s*/g,' / ').replace(/\s+/g,' '))}o.bit();return}
  const kis=t=>t.replace(/[\d.,₺$€−+%]+/g,'#').slice(0,26);
@@ -146,5 +158,5 @@ function sahne(w,tema,s,html){const f=document.createElement('iframe');f.width=w
  let ilk=true;f.addEventListener('load',()=>{if(ilk){ilk=false;return}})}
 function yaz(){const L=[];for(const k in out){const by={};out[k].forEach(x=>{const i=x.indexOf(' ');const c=x.slice(0,i),v=x.slice(i+1);(by[v]=by[v]||[]).push(c)});L.push('## '+k+' ('+Object.keys(by).length+')');for(const v in by)L.push('  '+v+'  ['+[...new Set(by[v])].join(' ')+']')}
  S.textContent=(window.__kalan?'SÜRÜYOR '+(window.__nerede||'')+' s4':'BİTTİ')+'\n'+L.join('\n')}
-S.textContent='sürüm 4 bekliyor';setTimeout(()=>fetch('./index.html?t='+Date.now()).then(r=>r.text()).then(h=>{const ss=(q.get('s')||'').split(',');for(const t of TT)for(const w of W)if(M==='tara'||M==='metin')sahne(w,t,q.get('s')||'',h);else for(const s of ss)sahne(w,t,s,h)}),9000);
+S.textContent='sürüm 5 bekliyor';setTimeout(()=>fetch('./index.html?t='+Date.now()).then(r=>r.text()).then(h=>{const ss=(q.get('s')||'').split(',');for(const t of TT)for(const w of W)if(M==='tara'||M==='metin')sahne(w,t,q.get('s')||'',h);else for(const s of ss)sahne(w,t,s,h)}),9000);
 </script>
