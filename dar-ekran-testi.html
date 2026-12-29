@@ -1,0 +1,12 @@
+<!doctype html><html lang="tr"><meta charset="utf-8"><meta name="robots" content="noindex"><title>Geçici deneme</title>
+<style>body{margin:0;background:#888;display:flex;gap:16px;padding:8px;align-items:flex-start}iframe{border:0;background:#fff}</style><body><script>
+/* geçici: #w=360,390&h=800&tema=k&wel=1&tab=defter&y=300&son=1&yuk=200 */
+const q=new URLSearchParams(location.hash.slice(1)),W=(q.get('w')||'360,390').split(','),H=q.get('h')||'800';addEventListener('hashchange',()=>location.reload());
+if(q.get('tema'))localStorage.setItem('gg_tema',q.get('tema'));
+if(q.get('wel')){sessionStorage.removeItem('gg_wel_seen')}else sessionStorage.setItem('gg_wel_seen','1');sessionStorage.removeItem('gg_wel_open');
+for(const w of W){const f=document.createElement('iframe');f.width=w;f.height=H;f.src='./index.html?t='+Date.now();document.body.append(f);
+ f.onload=()=>setTimeout(()=>{const g=f.contentWindow,d=g.document;const y=Number(q.get('y')||0);
+  if(q.get('wel')){d.getElementById('welcome').scrollTop=q.get('son')?1e6:y;return}
+  if(q.get('tab')){const L=[...d.querySelectorAll('#tabs [role=tab]')],b=L[['plan','defter','ozet','kalem','arac','ayar'].indexOf(q.get('tab'))];b&&b.click()}
+  setTimeout(()=>{if(q.get('son'))g.scrollTo(0,1e6);else if(y){g.scrollTo(0,y+Number(q.get('yuk')||0));setTimeout(()=>g.scrollTo(0,y),250)}},700)},2600)}
+</script>
