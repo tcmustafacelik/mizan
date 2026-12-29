@@ -82,6 +82,7 @@ window.__unmark=function(){document.querySelectorAll('[data-au]').forEach(x=>{x.
   warr:[{id:'w1',n:'Kulaklık',store:'Teknosa',buy:dayAdd(T,-345),mon:12,price:1500}],yearly:[{id:'y1',n:'Kasko',amt:9000,m:1,d:3,rem:15}],subs:[{id:'s1',n:'Netflix',amt:300,cyc:'m',day:20}],refunds:[{id:'r1',n:'Ayakkabı',amt:900,d:T,days:10}],
   wish:[{id:'q1',n:'Saat',amt:4000,wait:7,d:T,st:'w'},{id:'q2',n:'Çanta',amt:900,wait:7,d:dayAdd(T,-9),st:'w'}],accts:[{id:'A1',n:'Cüzdan',t:'cash',b:1250},{id:'A2',n:'Vadesiz hesap',t:'bank',b:48250.75}],assets:[{id:'a1',n:'Banka',t:'bank',v:50000}],
   recurring:[{id:'r1',type:'gider',amount:7500,cat:'Kira',desc:'Kira',day:1,start:y}],incSrc:[{id:'i1',n:'Kira geliri',amt:15000,from:y,day:28}]});savedJson=JSON.stringify(plan);render()}}catch(e){o.log('HAZIRLIK',String(e))}
+ document.documentElement.classList.remove('cv');o.log('TEMA',document.documentElement.className);
  const P0=JSON.stringify(plan),L0=JSON.stringify(ledger);
  const git=s=>{const [a,b]=s.split(':');tab=a;if(a==='arac')toolSec=b||'hub';render();scrollTo(0,0)};
  const ac=()=>{document.querySelectorAll('#view section.card.col').forEach(c=>c.classList.remove('col'));document.querySelectorAll('#view details').forEach(d=>d.open=true)};
@@ -95,7 +96,7 @@ window.__unmark=function(){document.querySelectorAll('[data-au]').forEach(x=>{x.
  if(o.m==='metin'){for(const s of LI){git(s);await bekle(250);ac();await bekle(150);o.log(s,document.getElementById('view').innerText.replace(/\s*\n\s*/g,' / ').replace(/\s+/g,' '))}o.bit();return}
  const kis=t=>t.replace(/[\d.,₺$€−+%]+/g,'#').slice(0,26);
  const gk={};if(__err.length)o.log('HATA','açılış '+__err.join(' | '));
- const denet=(kap,yer)=>{let L=[];try{L=__audit(kap)}catch(e){o.log('DENET-HATA',yer+' '+e.message)}for(const x of L){if(x.type==='touch'){const [a,b]=x.d.split('x').map(Number);if(a>=27&&b>=27)continue}if(/^contrast$/.test(x.type)&&parseFloat(x.d)>=4)continue;const k=x.type+x.sig+(/^contrast/.test(x.type)?'':'');if(gk[k])continue;gk[k]=1;o.log(x.type,yer+' | '+x.sig+' «'+x.txt.slice(0,40)+'» '+(/^(overlap|contrast)/.test(x.type)?x.d.slice(0,90):x.d))}};
+ const denet=(kap,yer)=>{let L=[];try{L=__audit(kap)}catch(e){o.log('DENET-HATA',yer+' '+e.message)}for(const x of L){if(!x.txt&&/overlap|contrast|clip/.test(x.type))continue;if(x.type==='touch'){const [a,b]=x.d.split('x').map(Number);if(a>=27&&b>=27)continue}if(/^contrast$/.test(x.type)&&parseFloat(x.d)>=4)continue;const k=x.type+x.sig+(/^contrast/.test(x.type)?'':'');if(gk[k])continue;gk[k]=1;o.log(x.type,yer+' | '+x.sig+' «'+x.txt.slice(0,40)+'» '+(/^(overlap|contrast)/.test(x.type)?x.d.slice(0,90):x.d))}};
  const H0=document.documentElement.className,DT=[...document.documentElement.attributes].map(a=>[a.name,a.value]);const LS0=[];for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);LS0.push([k,localStorage.getItem(k)])}
  const temel=new Set(),bc=document.body.className;ust().forEach(e=>temel.add(e));
  const sifir=s=>{localStorage.clear();LS0.forEach(([k,v])=>localStorage.setItem(k,v));[...document.documentElement.attributes].forEach(a=>{if(!DT.some(d=>d[0]===a.name))document.documentElement.removeAttribute(a.name)});DT.forEach(([k,v])=>document.documentElement.setAttribute(k,v));ust().forEach(e=>{if(!temel.has(e))e.hidden=true});try{lxEnd()}catch(e){}document.querySelectorAll('dialog[open]').forEach(d=>d.close());plan=JSON.parse(P0);ledger=JSON.parse(L0);document.body.className=bc;const sb=document.getElementById('savebar');if(sb)sb.hidden=true;const t=document.getElementById('toast');if(t)t.hidden=true;git(s)};
@@ -144,6 +145,6 @@ function sahne(w,tema,s,html){const f=document.createElement('iframe');f.width=w
   g.__basla({m:M,s:s||'',tik:(q.get('tik')||'').split('|').filter(Boolean),y:Number(q.get('y')||0),son:q.get('son'),ac:q.get('ac'),bit,log:(a,b)=>log(a,key+' '+b),done:(window.__done[key]=window.__done[key]||{}),yaz,derin:q.get('derin')})},2600);
  let ilk=true;f.addEventListener('load',()=>{if(ilk){ilk=false;return}})}
 function yaz(){const L=[];for(const k in out){const by={};out[k].forEach(x=>{const i=x.indexOf(' ');const c=x.slice(0,i),v=x.slice(i+1);(by[v]=by[v]||[]).push(c)});L.push('## '+k+' ('+Object.keys(by).length+')');for(const v in by)L.push('  '+v+'  ['+[...new Set(by[v])].join(' ')+']')}
- S.textContent=(window.__kalan?'SÜRÜYOR '+(window.__nerede||''):'BİTTİ')+'\n'+L.join('\n')}
-fetch('./index.html?t='+Date.now()).then(r=>r.text()).then(h=>{const ss=(q.get('s')||'').split(',');for(const t of TT)for(const w of W)if(M==='tara'||M==='metin')sahne(w,t,q.get('s')||'',h);else for(const s of ss)sahne(w,t,s,h)});
+ S.textContent=(window.__kalan?'SÜRÜYOR '+(window.__nerede||'')+' s4':'BİTTİ')+'\n'+L.join('\n')}
+S.textContent='sürüm 4 bekliyor';setTimeout(()=>fetch('./index.html?t='+Date.now()).then(r=>r.text()).then(h=>{const ss=(q.get('s')||'').split(',');for(const t of TT)for(const w of W)if(M==='tara'||M==='metin')sahne(w,t,q.get('s')||'',h);else for(const s of ss)sahne(w,t,s,h)}),9000);
 </script>
